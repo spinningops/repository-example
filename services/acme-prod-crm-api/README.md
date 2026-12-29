@@ -1,5 +1,5 @@
-# crm-api
+# acme-prod-crm-api
 
-Product API. Stores accounts, contacts, and deals. Places background jobs and asks crm-notify to send messages.
+Product API. Stores accounts, contacts, and deals. Places background jobs and asks acme-prod-crm-notify to send messages.
 
-Deploy: `deploy/crm-api/deployment.yaml`
+Deploy: `deploy/acme-prod-crm-api/deployment.yaml`

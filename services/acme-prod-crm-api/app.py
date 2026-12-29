@@ -6,7 +6,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         body = json.dumps(
             {
-                "service": "crm-api",
+                "service": "acme-prod-crm-api",
                 "resources": ["accounts", "contacts", "deals"],
             }
         ).encode()

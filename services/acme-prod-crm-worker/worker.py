@@ -2,7 +2,7 @@ import time
 
 
 def main():
-    print("crm-worker: waiting for the next job")
+    print("acme-prod-crm-worker: waiting for the next job")
     while True:
         time.sleep(30)
 

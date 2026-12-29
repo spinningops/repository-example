@@ -4,7 +4,7 @@ import json
 
 class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
-        body = json.dumps({"service": "crm-notify", "status": "queued"}).encode()
+        body = json.dumps({"service": "acme-prod-crm-notify", "status": "queued"}).encode()
         self.send_response(202)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))

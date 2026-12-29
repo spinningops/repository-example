@@ -1,14 +1,14 @@
-name: Build crm-notify
+name: Build acme-prod-crm-notify
 
 on:
   push:
     paths:
-      - services/crm-notify/**
-      - .github/workflows/build-crm-notify.yml
+      - services/acme-prod-crm-notify/**
+      - .github/workflows/build-acme-prod-crm-notify.yml
   pull_request:
     paths:
-      - services/crm-notify/**
-      - .github/workflows/build-crm-notify.yml
+      - services/acme-prod-crm-notify/**
+      - .github/workflows/build-acme-prod-crm-notify.yml
 
 jobs:
   build:
@@ -17,5 +17,5 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v4
 
-      - name: Build the crm-notify image
-        run: docker build -t acme-crm/crm-notify:${{ github.sha }} services/crm-notify
+      - name: Build the acme-prod-crm-notify image
+        run: docker build -t acme-prod-crm-notify:${{ github.sha }} services/acme-prod-crm-notify

@@ -1,19 +1,19 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: crm-web
+  name: acme-prod-crm-web
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: crm-web
+      app: acme-prod-crm-web
   template:
     metadata:
       labels:
-        app: crm-web
+        app: acme-prod-crm-web
     spec:
       containers:
-        - name: crm-web
-          image: acme-crm/crm-web:latest
+        - name: acme-prod-crm-web
+          image: acme-prod-crm-web:latest
           ports:
             - containerPort: 80

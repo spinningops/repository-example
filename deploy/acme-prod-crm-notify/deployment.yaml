@@ -1,19 +1,19 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: crm-notify
+  name: acme-prod-crm-notify
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: crm-notify
+      app: acme-prod-crm-notify
   template:
     metadata:
       labels:
-        app: crm-notify
+        app: acme-prod-crm-notify
     spec:
       containers:
-        - name: crm-notify
-          image: acme-crm/crm-notify:latest
+        - name: acme-prod-crm-notify
+          image: acme-prod-crm-notify:latest
           ports:
             - containerPort: 8001

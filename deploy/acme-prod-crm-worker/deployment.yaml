@@ -1,17 +1,17 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: crm-worker
+  name: acme-prod-crm-worker
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: crm-worker
+      app: acme-prod-crm-worker
   template:
     metadata:
       labels:
-        app: crm-worker
+        app: acme-prod-crm-worker
     spec:
       containers:
-        - name: crm-worker
-          image: acme-crm/crm-worker:latest
+        - name: acme-prod-crm-worker
+          image: acme-prod-crm-worker:latest

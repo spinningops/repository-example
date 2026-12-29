@@ -1,14 +1,14 @@
-name: Build crm-web
+name: Build acme-prod-crm-web
 
 on:
   push:
     paths:
-      - services/crm-web/**
-      - .github/workflows/build-crm-web.yml
+      - services/acme-prod-crm-web/**
+      - .github/workflows/build-acme-prod-crm-web.yml
   pull_request:
     paths:
-      - services/crm-web/**
-      - .github/workflows/build-crm-web.yml
+      - services/acme-prod-crm-web/**
+      - .github/workflows/build-acme-prod-crm-web.yml
 
 jobs:
   build:
@@ -17,5 +17,5 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v4
 
-      - name: Build the crm-web image
-        run: docker build -t acme-crm/crm-web:${{ github.sha }} services/crm-web
+      - name: Build the acme-prod-crm-web image
+        run: docker build -t acme-prod-crm-web:${{ github.sha }} services/acme-prod-crm-web
