@@ -1,0 +1,21 @@
+name: Build crm-api
+
+on:
+  push:
+    paths:
+      - services/crm-api/**
+      - .github/workflows/build-crm-api.yml
+  pull_request:
+    paths:
+      - services/crm-api/**
+      - .github/workflows/build-crm-api.yml
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Build the crm-api image
+        run: docker build -t acme-crm/crm-api:${{ github.sha }} services/crm-api

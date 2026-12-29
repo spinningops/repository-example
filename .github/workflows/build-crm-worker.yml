@@ -1,0 +1,21 @@
+name: Build crm-worker
+
+on:
+  push:
+    paths:
+      - services/crm-worker/**
+      - .github/workflows/build-crm-worker.yml
+  pull_request:
+    paths:
+      - services/crm-worker/**
+      - .github/workflows/build-crm-worker.yml
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Build the crm-worker image
+        run: docker build -t acme-crm/crm-worker:${{ github.sha }} services/crm-worker

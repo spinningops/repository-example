@@ -1,0 +1,21 @@
+name: Build crm-web
+
+on:
+  push:
+    paths:
+      - services/crm-web/**
+      - .github/workflows/build-crm-web.yml
+  pull_request:
+    paths:
+      - services/crm-web/**
+      - .github/workflows/build-crm-web.yml
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Build the crm-web image
+        run: docker build -t acme-crm/crm-web:${{ github.sha }} services/crm-web

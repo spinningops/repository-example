@@ -1,0 +1,21 @@
+name: Build crm-notify
+
+on:
+  push:
+    paths:
+      - services/crm-notify/**
+      - .github/workflows/build-crm-notify.yml
+  pull_request:
+    paths:
+      - services/crm-notify/**
+      - .github/workflows/build-crm-notify.yml
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Build the crm-notify image
+        run: docker build -t acme-crm/crm-notify:${{ github.sha }} services/crm-notify
